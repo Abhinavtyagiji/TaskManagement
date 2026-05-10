@@ -1,0 +1,36 @@
+<div class="page">
+  <header>
+    <h2>Manager Dashboard</h2>
+    <div class="actions">
+      <button type="button" (click)="goToTasks()">Back to Tasks</button>
+      <button type="button" (click)="logout()">Logout</button>
+    </div>
+  </header>
+
+  @if (isLoading) {
+    <p>Loading dashboard...</p>
+  } @else if (errorMessage) {
+    <div class="error-banner" role="alert">{{ errorMessage }}</div>
+  } @else if (groups.length === 0) {
+    <p>No team leads found for this manager.</p>
+  } @else {
+    @for (group of groups; track group.teamLead._id) {
+      <section class="lead-card">
+        <h3>{{ group.teamLead.username }}</h3>
+        <p>{{ group.teamLead.email }}</p>
+        @if (group.tasks.length === 0) {
+          <small>No tasks under this lead</small>
+        } @else {
+          @for (task of group.tasks; track task._id) {
+            <article class="task-item">
+              <strong>{{ task.title }}</strong>
+              <p>{{ task.description || "No description" }}</p>
+              <small>Status: {{ task.status }}</small><br />
+              <small>Assigned: {{ task.assignedTo.username }} ({{ task.assignedTo.role }})</small>
+            </article>
+          }
+        }
+      </section>
+    }
+  }
+</div>

@@ -1,0 +1,42 @@
+.auth-card {
+  max-width: 420px;
+  margin: 48px auto;
+  padding: 24px;
+  border-radius: 8px;
+  border: 1px solid #d6d6d6;
+  background: #ffffff;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+input,
+button {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #c2c2c2;
+}
+
+button {
+  background: #1b73e8;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+small,
+.error {
+  color: #bf1f1f;
+}
+
+.switch-link {
+  margin-top: 10px;
+}

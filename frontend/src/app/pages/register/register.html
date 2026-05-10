@@ -1,0 +1,60 @@
+<div class="auth-card">
+  <h2>Register</h2>
+  @if (errorMessage) {
+    <div class="error-banner" role="alert">{{ errorMessage }}</div>
+  }
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+    <label>Username</label>
+    <input type="text" formControlName="username" />
+    @if (registerForm.controls['username'].touched && registerForm.controls['username'].invalid) {
+      <small>Username is required.</small>
+    }
+
+    <label>Email</label>
+    <input type="email" formControlName="email" />
+    @if (registerForm.controls['email'].touched && registerForm.controls['email'].invalid) {
+      <small>Enter a valid email.</small>
+    }
+
+    <label>Password</label>
+    <input type="password" formControlName="password" />
+    @if (registerForm.controls['password'].touched && registerForm.controls['password'].invalid) {
+      <small>Password must be at least 6 characters.</small>
+    }
+
+    <label>Role</label>
+    <select formControlName="role">
+      @for (role of roles; track role) {
+        <option [value]="role">{{ role }}</option>
+      }
+    </select>
+
+    @if (registerForm.controls['role'].value === "Team Lead") {
+      <label>Manager</label>
+      <select formControlName="managerId">
+        <option value="">Select manager</option>
+        @for (manager of managers; track manager._id) {
+          <option [value]="manager._id">{{ manager.username }}</option>
+        }
+      </select>
+    }
+
+    @if (registerForm.controls['role'].value === "Employee") {
+      <label>Team Lead</label>
+      <select formControlName="teamLeadId">
+        <option value="">Select team lead</option>
+        @for (lead of teamLeads; track lead._id) {
+          <option [value]="lead._id">{{ lead.username }}</option>
+        }
+      </select>
+    }
+
+    <button type="submit" [disabled]="isSubmitting">
+      {{ isSubmitting ? "Please wait..." : "Register" }}
+    </button>
+  </form>
+
+  <p class="switch-link">
+    Already have an account? <a routerLink="/login">Login</a>
+  </p>
+</div>

@@ -1,0 +1,43 @@
+.page {
+  max-width: 980px;
+  margin: 20px auto;
+  padding: 0 16px 20px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  border: none;
+  border-radius: 6px;
+  background: #1b73e8;
+  color: #fff;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.lead-card {
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.task-item {
+  border-top: 1px solid #ececec;
+  margin-top: 8px;
+  padding-top: 8px;
+}
+
+.error {
+  color: #bf1f1f;
+}

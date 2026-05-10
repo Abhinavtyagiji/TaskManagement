@@ -1,0 +1,82 @@
+<div class="page">
+  <header>
+    <h2>Task Management</h2>
+    <div class="header-actions">
+      @if (currentUser?.role === "Manager") {
+        <button type="button" (click)="goToManagerDashboard()">Manager Dashboard</button>
+      }
+      <button type="button" (click)="logout()">Logout</button>
+    </div>
+  </header>
+
+  @if (errorMessage) {
+    <div class="error-banner" role="alert">
+      <span>{{ errorMessage }}</span>
+      <button type="button" (click)="dismissError()">Dismiss</button>
+    </div>
+  }
+
+  <section class="task-form">
+    <h3>{{ editingTaskId ? "Edit Task" : "Create Task" }}</h3>
+    <form [formGroup]="taskForm" (ngSubmit)="onSubmit()">
+      <input type="text" placeholder="Task title" formControlName="title" />
+      @if (taskForm.controls['title'].touched && taskForm.controls['title'].invalid) {
+        <small class="field-error">Title is required (at least 2 characters).</small>
+      }
+      <textarea rows="3" placeholder="Description" formControlName="description"></textarea>
+
+      <select formControlName="status">
+        <option value="pending">Pending</option>
+        <option value="completed">Completed</option>
+      </select>
+
+      <select formControlName="assignedTo">
+        <option value="">Assign to self (default)</option>
+        @for (user of assignableUsers; track user._id) {
+          <option [value]="user._id">{{ user.username }} ({{ user.role }})</option>
+        }
+      </select>
+
+      <div class="form-actions">
+        <button type="submit" [disabled]="isSubmitting">
+          {{ isSubmitting ? "Saving..." : editingTaskId ? "Update Task" : "Add Task" }}
+        </button>
+        @if (editingTaskId) {
+          <button type="button" class="secondary" (click)="clearForm()">Cancel Edit</button>
+        }
+      </div>
+    </form>
+  </section>
+
+  <section class="filter-bar">
+    <label>Filter by status:</label>
+    <select [value]="selectedFilter" (change)="onFilterChange($any($event.target).value)">
+      <option value="">All</option>
+      <option value="pending">Pending</option>
+      <option value="completed">Completed</option>
+    </select>
+  </section>
+
+  <section class="task-list">
+    @if (isLoading) {
+      <p>Loading tasks...</p>
+    } @else if (tasks.length === 0) {
+      <p>No tasks found.</p>
+    } @else {
+      @for (task of tasks; track task._id) {
+        <article class="task-card">
+          <div>
+            <h4>{{ task.title }}</h4>
+            <p>{{ task.description || "No description" }}</p>
+            <small>Status: {{ task.status }}</small><br />
+            <small>Assigned To: {{ task.assignedTo.username }} ({{ task.assignedTo.role }})</small>
+          </div>
+          <div class="card-actions">
+            <button type="button" (click)="onEdit(task)">Edit</button>
+            <button type="button" class="danger" (click)="onDelete(task._id)">Delete</button>
+          </div>
+        </article>
+      }
+    }
+  </section>
+</div>
